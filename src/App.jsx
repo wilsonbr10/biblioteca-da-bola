@@ -5,6 +5,7 @@ import FilterBar from "@/components/FilterBar"
 import BookGrid from "@/components/BookGrid"
 import LoanPanel from "@/components/LoanPanel"
 import Footer from "@/components/Footer"
+import ReservationForm from "@/components/ReservationForm"
 
 export default function App() {
   const [dark, setDark] = useState(false)
@@ -43,8 +44,9 @@ export default function App() {
             emprestimos={emprestimos}
             onEmprestar={emprestar}
           />
-          <aside className="px-4 lg:pl-0">
+          <aside className="space-y-4 px-4 lg:pl-0">
             <LoanPanel emprestimos={emprestimos} onDevolver={devolver} />
+            <ReservationForm />
           </aside>
         </main>
         <Footer />
