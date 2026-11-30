@@ -19,7 +19,7 @@ export default function Header({ totalEmprestimos, dark, onToggleTema }) {
         <Button
           variant="outline"
           onClick={onToggleTema}
-          className="text-green-950 hover:bg-yellow-100 focus:ring-2 focus:ring-yellow-300"
+          className="border-yellow-300 bg-transparent text-yellow-300 hover:bg-yellow-300 hover:text-green-950 focus:ring-2 focus:ring-yellow-300"
         >
           {dark ? "☀️ Claro" : "🌙 Escuro"}
         </Button>
