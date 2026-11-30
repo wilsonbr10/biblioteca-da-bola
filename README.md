@@ -37,3 +37,41 @@ npm run build
 - **Dark mode por classe:** a classe `dark` fica no elemento raiz do `App`, e o Tailwind v4 declara a estratégia com `@custom-variant dark` no `index.css`.
 - **Observer:** o painel de atividade recebe os eventos por um event bus (`src/lib/eventBus.js`), sem props.
 - **shadcn/ui:** uso `Button`, `Input` e `Card`.
+
+## RF7: ordem de execução no console
+
+Pergunta: o que aparece primeiro no console, o `console.log('sincrono')`, o `console.log('microtask')` (dentro de um `Promise.then`) ou o `console.log('macrotask')` (dentro de um `setTimeout`)? Por quê?
+
+```js
+console.log('sincrono')
+Promise.resolve().then(() => console.log('microtask'))
+setTimeout(() => console.log('macrotask'), 0)
+```
+
+Ordem no console: **sincrono → microtask → macrotask**.
+
+- O `console.log('sincrono')` é código normal e roda direto na **call stack**, por isso sai primeiro.
+- O callback do `Promise.then` vai para a fila de **microtasks**. O event loop esvazia essa fila assim que a call stack fica vazia, antes de pegar qualquer outra coisa.
+- O callback do `setTimeout` vai para a fila de **macrotasks** (callback queue). Ela só é atendida depois que a call stack está vazia e as microtasks acabaram, mesmo com o tempo em 0 ms.
+
+No projeto, `consultarDisponibilidade` (`src/lib/consulta.js`) usa `Promise` e `setTimeout` de 800 ms para simular a resposta de um servidor. Enquanto espera, o card mostra "Consultando..." e depois exibe o resultado.
+
+## Diagrama do Observer
+
+O painel de atividade não recebe props. Quem faz a ação publica um evento no event bus, e o painel, que se inscreveu, recebe.
+
+```mermaid
+flowchart LR
+  A[App: filtro, empréstimo, devolução] -->|emit| B((eventBus))
+  C[ReservationForm: reserva] -->|emit| B
+  D[BookCard: consulta] -->|emit| B
+  B -->|evento| E[ActivityPanel]
+  E -->|subscribe no useEffect| B
+```
+
+| Quem | O que faz |
+| --- | --- |
+| `App`, `ReservationForm`, `BookCard` | chamam `emit(mensagem)` quando algo acontece |
+| `eventBus` (`src/lib/eventBus.js`) | guarda os ouvintes num `Set` e avisa todos a cada `emit` |
+| `ActivityPanel` | chama `subscribe` dentro de um `useEffect` e guarda as 5 últimas ações |
+| cleanup do `useEffect` | chama o unsubscribe ao desmontar, evitando eventos duplicados |
