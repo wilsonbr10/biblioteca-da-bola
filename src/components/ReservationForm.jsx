@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { emit } from "@/lib/eventBus"
 
 /**
  * Confere o formato simples de e-mail: tem "@" e um "." depois dele.
@@ -35,6 +36,8 @@ export default function ReservationForm() {
 
     setErro("")
     setConfirmacao(`Reserva registrada para ${limpo}!`)
+    // avisa o painel de atividade pelo event bus
+    emit(`Reserva enviada para ${limpo}`)
     setEmail("")
   }
 
