@@ -91,3 +91,24 @@ flowchart LR
 ![Tema escuro](docs/escuro.png)
 
 ## Commits
+
+```
+38b3a75 docs: capturas de tela no README
+71c4e8d docs: adiciona capturas de tela
+bcb6687 docs: capturas de tela
+b631814 fix: botão de tema legível no tema escuro
+71f094e docs: resposta do RF7 e diagrama do Observer no README
+b4ced67 docs: README com instruções e decisões técnicas
+7876d05 chore: remove App.css não utilizado
+be89ff4 feat: consulta de disponibilidade com Promise e setTimeout
+5f4b792 feat: painel de atividade com observer e useEffect
+4027ce2 feat: formulário de reserva com validação
+f25cf01 feat: empréstimos com contador e devolução
+456d59b feat: filtro por gênero com estado elevado
+a9e5d4e feat: header, footer e grade responsiva de livros
+a968524 feat: catálogo de livros, event bus e simulação de consulta
+403d197 chore: shadcn/ui configurado com button, input e card
+337299d chore: tailwind v4 configurado
+6daa5d2 chore: projeto vite com react criado
+cb26bfb Initial commit
+```
