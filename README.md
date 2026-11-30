@@ -75,3 +75,19 @@ flowchart LR
 | `eventBus` (`src/lib/eventBus.js`) | guarda os ouvintes num `Set` e avisa todos a cada `emit` |
 | `ActivityPanel` | chama `subscribe` dentro de um `useEffect` e guarda as 5 últimas ações |
 | cleanup do `useEffect` | chama o unsubscribe ao desmontar, evitando eventos duplicados |
+
+## Capturas de tela
+
+**Desktop**
+
+![Desktop](docs/desktop.png)
+
+**Celular**
+
+![Celular](docs/celular.png)
+
+**Tema escuro**
+
+![Tema escuro](docs/escuro.png)
+
+## Commits
