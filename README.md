@@ -1,16 +1,39 @@
-# React + Vite
+# Biblioteca da Bola
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catálogo de uma biblioteca digital com livros sobre futebol e seus maiores craques.
+Projeto do Trabalho 02 de Programação e Tecnologias para Aplicações Cliente (IFMS),
+feito com React + Vite + Tailwind CSS v4 + shadcn/ui.
 
-Currently, two official plugins are available:
+Os livros do catálogo são fictícios e foram criados só para o trabalho.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Como rodar
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Para gerar o build de produção:
 
-## Expanding the ESLint configuration
+```bash
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## O que o projeto faz
+
+- Catálogo com 12 livros em 5 gêneros, com filtro por gênero.
+- Empréstimo e devolução de livros, com contador no cabeçalho.
+- Reserva por e-mail com validação.
+- Consulta de disponibilidade com resposta demorada.
+- Painel de atividade com as 5 últimas ações.
+- Tema claro e escuro.
+
+## Decisões técnicas
+
+- **Dados separados da interface:** o catálogo fica em `src/data/books.js`.
+- **Lifting state up:** o gênero ativo e os empréstimos ficam no `App` e vão por props para os filhos.
+- **Estado mínimo:** o contador `Empréstimos (n)` é calculado a partir de `emprestimos.length`, sem segundo estado. A lista filtrada também é calculada a cada render.
+- **Atualização imutável:** uso spread e `filter` nos arrays do estado, nunca `push` ou `splice`.
+- **Dark mode por classe:** a classe `dark` fica no elemento raiz do `App`, e o Tailwind v4 declara a estratégia com `@custom-variant dark` no `index.css`.
+- **Observer:** o painel de atividade recebe os eventos por um event bus (`src/lib/eventBus.js`), sem props.
+- **shadcn/ui:** uso `Button`, `Input` e `Card`.
