@@ -1,4 +1,5 @@
-import { Card, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 
 // classes completas pra o Tailwind conseguir enxergar cada uma
 const coresPorGenero = {
@@ -9,8 +10,8 @@ const coresPorGenero = {
   Infantojuvenil: "bg-orange-500",
 }
 
-export default function BookCard({ book }) {
-  const { title, author, genre, pages } = book
+export default function BookCard({ book, jaEmprestado, onEmprestar }) {
+  const { title, author, genre, pages, available } = book
 
   return (
     // group deixa a capa reagir quando o mouse passa no card inteiro
@@ -26,6 +27,16 @@ export default function BookCard({ book }) {
           {author} · {genre} · {pages} págs.
         </p>
       </CardHeader>
+      <CardFooter>
+        {/* desabilitado se o livro não está disponível ou já foi emprestado */}
+        <Button
+          onClick={() => onEmprestar(book)}
+          disabled={!available || jaEmprestado}
+          className="hover:bg-green-800 focus:ring-2 focus:ring-yellow-400"
+        >
+          {jaEmprestado ? "Emprestado" : available ? "Emprestar" : "Indisponível"}
+        </Button>
+      </CardFooter>
     </Card>
   )
 }
